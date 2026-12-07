@@ -56,6 +56,15 @@ def test_station_lookup_get_station():
     assert station_info['KOUN'].id == 'KOUN'
 
 
+def test_station_lookup_kgvw():
+    """Test that KGVW is the Galveston platform in Texas, not the closed Missouri site."""
+    info = station_info['KGVW']
+    assert info.state == 'TX'
+    assert info.latitude == pytest.approx(29.13)
+    assert info.longitude == pytest.approx(-94.55)
+    assert info.altitude == 37
+
+
 def test_station_lookup_len():
     """Test that you can get the length of the station data."""
     assert len(station_info) == 13798
