@@ -1830,6 +1830,16 @@ def test_thickness_hydrostatic_isothermal_subset():
     assert_almost_equal(thickness, 4242.527 * units.m, 2)
 
 
+def test_thickness_hydrostatic_reversed_profile():
+    """Test that the thickness does not depend on the profile order."""
+    pressure = np.array([1000., 900., 800.]) * units.hPa
+    temperature = np.full(3, 280.) * units.kelvin
+    thickness = thickness_hydrostatic(pressure, temperature)
+    reversed_thickness = thickness_hydrostatic(pressure[::-1], temperature[::-1])
+    assert_almost_equal(thickness, 1828.839 * units.m, 2)
+    assert_almost_equal(reversed_thickness, thickness, 2)
+
+
 def test_thickness_hydrostatic_from_relative_humidity():
     """Test the thickness calculation for a moist layer using RH data."""
     pressure = np.array([959., 779.2, 751.3, 724.3, 700., 269.]) * units.hPa
